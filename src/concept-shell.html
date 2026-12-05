@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潛水員角色提案</title>
+<style>
+*{box-sizing:border-box}html{background:#02060a}body{margin:0;color:#d8ecf4;font-family:'PingFang TC','Noto Sans TC',system-ui,sans-serif}
+#cv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:-1}
+header{padding:18px 28px 6px}h1{margin:0;font-size:22px;letter-spacing:.08em}header p{margin:4px 0 0;color:#8fb3c4;font-size:13px}
+#grid{display:grid;grid-template-columns:250px repeat(3,1fr);gap:10px;padding:10px 28px 24px;position:relative}
+.hd{font-size:14px;font-weight:700;color:#bfe3f2;text-align:center;padding:4px 0}
+.lab{background:rgba(10,30,44,.6);border:1px solid rgba(150,210,240,.18);border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.65;color:#cfe3ec}
+.lab h2{margin:0 0 6px;font-size:19px;color:#fff;letter-spacing:.06em}.lab b{color:#9ff0e0;font-weight:700}
+.cell{aspect-ratio:4/3.1;border-radius:12px;border:1px solid rgba(150,210,240,.2);position:relative}
+.cell span{position:absolute;left:10px;top:8px;font-size:11px;color:rgba(220,240,250,.75);background:rgba(0,10,18,.45);padding:2px 8px;border-radius:99px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header><h1>潛水員角色提案 · 三選一</h1><p>每一格都是即時 3D 動畫（直接開啟本頁可看到動作）。左右移動＝遊戲中按方向鍵的樣子；下落中＝離開平台往下掉。</p></header>
+<div id="grid">
+<div></div><div class="hd">站在平台（待機）</div><div class="hd">左右移動</div><div class="hd">下落中</div>
+<div class="lab"><h2>A 現代水肺潛水員</h2>黑藍防寒衣＋BC 背心＋黃色氣瓶＋頭燈<br><b>動作：</b>真正潛水員的「中性浮力」姿勢——不用腳走，而是身體前傾變水平、用蛙鞋上下打水（flutter kick）滑過去；待機時跪姿懸浮、雙手交握；下落時雙手張開保持平衡、蛙鞋慢慢擺。</div>
+<div class="cell" data-cell="A0"><span>A · 待機</span></div><div class="cell" data-cell="A1"><span>A · 移動</span></div><div class="cell" data-cell="A2"><span>A · 下落</span></div>
+<div class="lab"><h2>B 自由潛水員</h2>無氣瓶、亮面光皮防寒衣、長碳纖維蛙鞋、低容積面鏡＋呼吸管、綁馬尾<br><b>動作：</b>最優雅流線——移動時雙腿併攏「海豚踢」，身體波浪狀擺動；下落時雙手貼身、筆直下沉（自由落體）；頭髮會隨水流飄動。</div>
+<div class="cell" data-cell="B0"><span>B · 待機</span></div><div class="cell" data-cell="B1"><span>B · 移動</span></div><div class="cell" data-cell="B2"><span>B · 下落</span></div>
+<div class="lab"><h2>C 復古重裝潛水員</h2>銅製潛水頭盔、帆布潛水服、鉛底靴、鉛塊腰帶、往上延伸的送氣管<br><b>動作：</b>最適合「下樓梯」——穿鉛靴真的在平台上走路，慢動作、抬膝、身體前傾抗水阻；下落時雙手舉起保持平衡；送氣管會隨動作甩動。</div>
+<div class="cell" data-cell="C0"><span>C · 待機</span></div><div class="cell" data-cell="C1"><span>C · 移動</span></div><div class="cell" data-cell="C2"><span>C · 下落</span></div>
+</div>
+<canvas id="cv"></canvas>
+<script type="module">
+/*__CODE__*/
+</script></body></html>

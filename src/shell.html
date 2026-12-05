@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>深海下樓梯</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#02060a;color:#d8ecf4;font-family:'Noto Sans TC',system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+  #wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:#000;box-shadow:0 0 60px rgba(0,0,0,.8)}
+  #wrap canvas{display:block;width:100%!important;height:100%!important}
+  .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 48%,rgba(0,6,12,.6) 100%)}
+  #flash{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s ease-out}
+  .hud{position:absolute;left:3%;right:3%;top:1.6%;height:7%;min-height:40px;border-radius:12px;background:rgba(4,16,26,.5);border:1px solid rgba(170,225,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;padding:0 4%;gap:3%;font-size:clamp(10px,1.5vh,13px);pointer-events:none}
+  .hud .lab{color:rgba(205,232,245,.85);font-weight:500;white-space:nowrap}
+  .hp{display:flex;gap:3%;flex:1 1 auto;max-width:44%}
+  .hp i{flex:1;height:clamp(10px,1.8vh,15px);border-radius:3px;background:linear-gradient(#9ff5d8,#1fa88a);transition:background .2s}
+  .hp i.off{background:rgba(120,150,165,.22)}
+  .hp.low i:not(.off){background:linear-gradient(#ff9a8a,#d23c3c)}
+  .stat{margin-left:auto;display:flex;gap:12px;text-align:right}
+  .stat div{display:flex;flex-direction:column;line-height:1.15}
+  .stat small{font-size:.85em;color:rgba(160,200,220,.75);white-space:nowrap}
+  .stat b{font-size:1.3em;color:#eaf6fb;font-weight:700;white-space:nowrap}
+  .o2{position:absolute;left:7%;right:15%;top:calc(1.6% + max(7%,40px) + 8px);display:flex;align-items:center;gap:8px;font-size:clamp(10px,1.45vh,12px);color:rgba(190,235,250,.9);pointer-events:none}
+  .o2 .bar{flex:1;height:8px;border-radius:5px;background:rgba(10,30,44,.55);border:1px solid rgba(150,220,250,.25);overflow:hidden}
+  .o2 .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#4fd8ff,#bff4ff);box-shadow:0 0 8px rgba(120,230,255,.6)}
+  .o2.low .bar i{background:linear-gradient(90deg,#ff5a4a,#ffb0a0);animation:blink .5s steps(2) infinite}
+  @keyframes blink{50%{opacity:.35}}
+  .loot{position:absolute;left:7%;right:15%;top:calc(1.6% + max(7%,40px) + 26px);display:flex;align-items:center;gap:10px;font-size:clamp(10px,1.45vh,12px);color:rgba(190,235,250,.9);pointer-events:none;white-space:nowrap}
+  .loot b{color:#ffd27a;font-weight:700}.loot #lootM{color:#ffe7a8;font-weight:700;transition:opacity .2s}.loot .bank{margin-left:auto}.loot .bank b{color:#fff2c4}
+  .tg{display:flex;align-items:center;gap:3px}.tg i{width:7px;height:7px;border-radius:50%;border:1px solid rgba(255,210,140,.5);background:transparent}
+  .tg i.half{background:rgba(255,200,120,.45)}.tg i.on{background:#ffb35a}.tg.bad i.on{background:#ff5a4a;animation:blink .5s steps(2) infinite}
+  .bankbtn{position:absolute;left:50%;top:calc(1.6% + max(7%,40px) + 52px);transform:translateX(-50%);font:inherit;font-weight:900;font-size:clamp(13px,2vh,17px);letter-spacing:.08em;color:#2a1800;background:linear-gradient(#ffe7a0,#e8a838);border:0;border-radius:999px;padding:1.1vh 6%;box-shadow:0 0 24px rgba(255,200,90,.55);cursor:pointer;animation:bob 1s ease-in-out infinite}
+  .bankbtn.hide{display:none}@keyframes bob{50%{transform:translate(-50%,-4px)}}
+  #mute{position:absolute;right:3%;top:10.2%;width:34px;height:34px;border-radius:50%;border:1px solid rgba(170,225,255,.25);background:rgba(4,16,26,.45);color:#cfe8f2;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tc{position:absolute;bottom:2.5%;width:22%;aspect-ratio:1;border-radius:50%;background:rgba(10,30,44,.32);border:1.5px solid rgba(170,225,255,.28);display:flex;align-items:center;justify-content:center;color:rgba(220,240,250,.8);font-size:clamp(18px,4vh,34px);touch-action:none}
+  .tc.on{background:rgba(60,160,200,.35)}
+  #btnL{left:4%} #btnR{right:4%}
+  .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%;background:radial-gradient(ellipse at 50% 40%,rgba(2,20,34,.55),rgba(0,4,10,.88));gap:1.6vh}
+  .ov.hide{display:none}
+  .ov h1{margin:0;font-size:clamp(28px,6vh,52px);font-weight:900;letter-spacing:.12em;color:#eaf7fc;text-shadow:0 0 24px rgba(90,200,240,.45)}
+  .ov h2{margin:0;font-size:clamp(20px,4vh,34px);font-weight:900;letter-spacing:.1em}
+  .ov p{margin:0;font-size:clamp(11px,1.7vh,14px);line-height:1.7;color:#b8d4e0}
+  .legend{display:grid;grid-template-columns:auto 1fr;gap:.4vh 10px;text-align:left;font-size:clamp(11px,1.6vh,13.5px);color:#cfe3ec;background:rgba(4,18,28,.55);border:1px solid rgba(160,220,250,.15);padding:1.4vh 14px;border-radius:12px}
+  .legend b{font-weight:700;color:#eaf7fc;white-space:nowrap}
+  .ov button{margin-top:1vh;font:inherit;font-size:clamp(14px,2.2vh,18px);font-weight:700;letter-spacing:.1em;color:#04202c;background:linear-gradient(#9ff5e6,#3cc6d8);border:0;border-radius:999px;padding:1.2vh 9%;cursor:pointer;box-shadow:0 0 24px rgba(80,220,240,.35)}
+  .stats{display:flex;gap:10%;justify-content:center;width:100%}
+  .stats div{display:flex;flex-direction:column}
+  .stats small{color:#8fb3c4;font-size:clamp(11px,1.5vh,13px)}
+  .stats b{font-size:clamp(20px,3.6vh,30px);color:#fff}
+  .hint{color:#7fa4b6!important}
+  #pause{background:rgba(0,6,12,.6)}
+  .pop{position:absolute;font-weight:900;font-size:clamp(14px,2.6vh,22px);pointer-events:none;transform:translate(-50%,-100%);animation:pop .9s ease-out forwards;text-shadow:0 0 8px rgba(0,0,0,.7)}
+  @keyframes pop{to{transform:translate(-50%,-260%);opacity:0}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="cv"></canvas>
+  <div class="vig"></div>
+  <div id="flash"></div>
+  <div class="hud"><span class="lab">生命</span><div class="hp" id="hp"></div>
+    <div class="stat"><div><small>層數</small><b id="floor">001</b></div><div><small id="zone">陽光帶</small><b id="depth">10m</b></div></div></div>
+  <div class="o2" id="o2"><span>氧氣</span><div class="bar"><i id="o2f"></i></div></div>
+  <div class="loot"><span>攜帶</span><b id="lootV">—</b><span id="lootM">×1.0</span><span class="tg" id="tg">管線<i></i><i></i><i></i><i></i></span><span class="bank">入帳 <b id="bankV">0</b></span></div>
+  <button id="bankBtn" class="bankbtn hide">⬆ 送上海面（↓）</button>
+  <button id="mute" title="靜音 (M)">♪</button>
+  <div class="tc" id="btnL">◀</div><div class="tc" id="btnR">▶</div>
+  <div class="ov" id="title">
+    <h1>深海下樓梯</h1>
+    <p>一路往下潛，別被上方的鋼筋刺到，也別掉進深淵。<br>越往下光線越暗，只剩頭燈與生物冷光。</p>
+    <div class="legend">
+      <b>珊瑚礁岩</b><span>普通落腳點，生命 +1</span>
+      <b>腐朽木板</b><span>踩上去不久就會碎裂，生命 +1</span>
+      <b>海月水母</b><span>會把你彈高，生命 +1</span>
+      <b>洋流鋼樑</b><span>水流會把你往左或往右推，生命 +1</span>
+      <b>海膽岩</b><span>踩到生命 −5</span>
+      <b>海葵岩</b><span>40m 起出現，觸手收起、毒刺伸出時踩著 −3</span>
+      <b>天花板鋼筋</b><span>被推上去撞到，生命 −5</span>
+      <b>氧氣</b><span>持續消耗、越深越快；穿過氣泡 +24，沉船氣室補滿</span>
+      <b>寶物</b><span>撿越多倍率越高（最高 ×3）；站上沉船按 ↓ 送上海面才算入帳，死掉就全沒了</span>
+      <b>送氣管</b><span>在平台上來回折返會纏住，纏越多氧氣掉越快；持續朝同一方向走可解開。60m 起海鰻會咬管子，看到「！」快移動</span>
+      <b>深海生物</b><span>魚群遮視線、微光帶水母會麻痺你、午夜帶的光可能是鮟鱇魚</span>
+    </div>
+    <p>鍵盤：← → 或 A D 移動<br>觸控／滑鼠：按住畫面左右兩側或下方按鈕</p>
+    <button id="startBtn">開始潛水</button>
+    <p class="hint">空白鍵開始 · P 暫停 · M 靜音</p>
+  </div>
+  <div class="ov hide" id="over">
+    <h2 id="overTitle">潛水結束</h2>
+    <p id="overReason"></p>
+    <div class="stats"><div><small>層數</small><b id="oFloor">0</b></div><div><small>深度</small><b id="oDepth">0m</b></div><div><small>打撈分數</small><b id="oBest">0</b></div></div>
+    <p id="oLost" style="color:#ffb59a"></p><p id="oRec" class="hint"></p>
+    <button id="againBtn">再潛一次</button>
+    <p class="hint">空白鍵重新開始</p>
+  </div>
+  <div class="ov hide" id="pause"><h2>暫停</h2><p>按 P 或點一下繼續</p></div>
+</div>
+<script type="module">
+/*__CODE__*/
+</script>
+</body>
+</html>

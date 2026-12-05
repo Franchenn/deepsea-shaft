@@ -2,7 +2,9 @@
 
 用 Three.js 寫成的單一 HTML 3D 下樓梯遊戲，背景在海底。你扮演一位穿著銅盔、鉛靴的復古重裝潛水員，一路往深海下潛，要撐住生命和氧氣、躲開深海生物，還要把沿路撿到的寶物送回海面。
 
-下載後用瀏覽器直接開啟 `index.html` 即可遊玩（需要網路以載入 Three.js）。
+**▶ 線上遊玩：** https://franchenn.github.io/deepsea-shaft/
+
+也可以下載後用瀏覽器直接開啟 `index.html`（需要網路以載入 Three.js）。
 
 ![在平台上行走](screenshots/hardhat-walk-23m.png)
 
